@@ -1,0 +1,80 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Clutch · RELEASING</title><style>* { box-sizing:border-box } body { background:white; color:#1f2328; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Liberation Sans",Arial,sans-serif; font-size:16px; line-height:1.5; margin:0 auto; max-width:968px; padding:32px; }
+h2 { font-size:1.5em;margin:25px 0 16px; padding-bottom:.3em; border-bottom:1px solid #d1d9e0;line-height:1.3;letter-spacing:-.02em }
+img {max-width:100%;height:auto;} p { margin:0 0 16px} a{color:#0969da;text-decoration:none;} a:hover{text-decoration:underline} sub{font-size:13px}
+table { display:block;border-spacing:0;border-collapse:collapse;overflow:auto;max-width:100%;margin:0 0 16px } th,td {border:1px solid #d1d9e0; padding:7px 13px;}tr:nth-child(even){background:#f6f8fa} th {font-weight:600} td:first-child{min-width:178px} li+li {margin-top:.25em} ul {padding-left:2em;margin:0 0 16px} kbd,code{font-family:monospace;font-size:13px;padding:.13em .32em;background:#f6f8fa;border-radius:5px} kbd{border:1px solid #d1d9e0;white-space:nowrap} summary {cursor:pointer} hr{margin:24px 0;border:0;height:3px;background:#d1d9e0} p:last-child{margin-bottom:0}
+@media(max-width:640px){body{padding:15px;font-size:14px}td:first-child{min-width:90px}td,th{padding:4px 6px} p[align=center]{word-spacing:0} }
+
+body{overflow-wrap:anywhere} code{white-space:pre-wrap} pre{padding:16px;background:#f6f8fa;white-space:pre-wrap;word-break:break-word;border-radius:6px}
+h1{font-size:1.9em} aside{font-size:13px;text-align:center;padding:10px;margin:0 0 18px;border-radius:7px;background:#eefaf3;color:#114832} details{margin:10px 0} summary{margin:6px 0;color:#0969da} blockquote{border-left:3px solid #aaa;padding-left:12px}
+@media(prefers-color-scheme:dark){body{background:#0d1117;color:#e6edf3}a,summary{color:#59a6ff}h2,th,td{border-color:#30363d}code,pre,tr:nth-child(even){background:#161b22}aside{background:#112821;color:#a1e9ca}}
+</style><body><aside><a href="../README-preview.html">← Clutch</a> &nbsp; · &nbsp; Offline guide</aside><main><h1 id="publishing-clutch">Publishing Clutch</h1>
+<p><a href="../clutch/.github/project.json">About settings</a> · <a href="docs-releases-v2.1.0.html">Release notes</a> · <a href="../clutch/.github/workflows/clutch.yml">Workflow</a> · <a href="../clutch/docs/brand/social-preview.png">Social preview</a></p>
+<h2 id="first-publication">First publication</h2>
+<p>The publisher targets <a href="https://github.com/raimohan/clutch">raimohan/clutch</a>. Use Python 3.10+, Git, the GitHub CLI (<code>gh</code>) and a JDK with <code>keytool</code> on your PATH. No Android SDK is needed on the publishing computer when using GitHub Actions.</p>
+<p>Extract the entire kit, enter the <code>clutch</code> directory and review the source. The included <code>Clutch.bundle</code> supplies Git history for a clean extraction. If you edited the project, first clone the bundle, apply and commit your edits there, then run the publisher in that clone.</p>
+<ol>
+<li>Sign in with <code>gh auth login</code>. Select GitHub.com and HTTPS. Use the repository owner's account with permission to update workflows, repository settings and Actions secrets.</li>
+<li>Run <code>python tools/publish.py</code> to preview the target, description and topics. This command makes no changes.</li>
+<li>Review the signing section below. For the first public release, run the following from the project directory.</li>
+</ol>
+<pre><code class="language-sh">python tools/publish.py --apply --create --setup-signing --release
+</code></pre>
+<p><code>--create</code> allows creation of a <strong>public</strong> repository if the target does not exist. Omit it to require an existing repository. The publisher leaves an existing repository’s visibility unchanged. It pushes to the default branch without force. If the only previous commit is a starter README, it keeps that commit in history and replaces the page. Independent changes require a merge before publishing.</p>
+<p>The publisher sets the About description, adds topics and pushes the tag. <strong>Check the <a href="https://github.com/raimohan/clutch/actions">Actions run</a> before sharing downloads.</strong> The tag starts the release workflow. A successful push alone does not confirm publication.</p>
+<h2 id="signing-and-updates">Signing and updates</h2>
+<p><code>--setup-signing</code> creates a private Android signing pair under <code>~/.clutch-signing/</code> on this computer when both repository secrets are absent. It stores the keystore in <code>clutch.p12</code> and its random password in <code>password.txt</code>. The publisher sends them through GitHub CLI to the repository’s Actions secrets. Existing configured secrets are reused.</p>
+<p>Keep a secure offline backup of both files and restrict access to the folder. Never commit or send them to contributors. Review the workflow before running it and restrict who can push release tags. Existing GitHub APK installations need the same key to receive upgrades.</p>
+<p>If signing is already set up, omit <code>--setup-signing</code>. To configure an existing release key manually, use <strong>Settings → Secrets and variables → Actions</strong> and add these two repository secrets.</p>
+<table>
+<thead>
+<tr>
+<th>Secret</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CLUTCH_KEYSTORE</code></td>
+<td>Base64 encoding of a single-entry Android keystore</td>
+</tr>
+<tr>
+<td><code>CLUTCH_STORE_PASSWORD</code></td>
+<td>Its password, also used for the key</td>
+</tr>
+</tbody>
+</table>
+<p>If setup stops after only one secret is created, restore its matching pair manually. A partial pair is never overwritten. The private edition and disposable preview have separate application IDs.</p>
+<h2 id="other-commands">Other commands</h2>
+<table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Push source with About, without signing or a tag</td>
+<td><code>python tools/publish.py --apply</code></td>
+</tr>
+<tr>
+<td>Refresh About only</td>
+<td><code>python tools/publish.py --about-only</code></td>
+</tr>
+<tr>
+<td>Publish a new version with existing signing secrets</td>
+<td><code>python tools/publish.py --apply --release</code></td>
+</tr>
+</tbody>
+</table>
+<p>For the social card, upload <a href="../clutch/docs/brand/social-preview.png">social-preview.png</a> under <strong>Settings → General → Social preview</strong>. The README cover appears automatically.</p>
+<h2 id="release-checklist">Release checklist</h2>
+<ol>
+<li>Change the manifest version name and increase its version code. Update <a href="../clutch/.github/project.json">.github/project.json</a>, the README download links, current guides and the release notes under <code>docs/releases/</code>. Update the Desktop and Tabs numbers only when those components change.</li>
+<li>Run the <a href="docs-BUILD.html">build checks</a>. Test the phone, camera, tethering, Windows mixer and optional tabs on devices. Use a local test recording.</li>
+<li>Commit on the default branch. Run the publisher with the release flag or push an annotated tag that exactly matches the version, such as <code>v2.1.0</code>.</li>
+<li>The tag workflow runs the checks, signs the APK, builds the Windows and extension ZIPs, generates checksums and calls <code>gh release create</code>. A failed run can be retried in Actions after addressing the cause. Never move an existing published tag.</li>
+<li>On the <a href="https://github.com/raimohan/clutch/releases">Releases page</a>, verify all four assets. In a folder containing the downloads, run <code>sha256sum -c SHA256SUMS.txt</code>. For Windows, compare <code>Get-FileHash .\Clutch-Android-2.1.0.apk -Algorithm SHA256</code> against the checksum file.</li>
+</ol>
+<p>For the initial release, the publisher uses <a href="docs-releases-v2.1.0.html">these notes</a>. Clutch has no in-app auto-updater.</p>
+</main></body></html>

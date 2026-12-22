@@ -1,0 +1,65 @@
+Clutch 2.1  /  github.com/raimohan/clutch
+
+Extract the entire ZIP. Open README-preview.html for a local preview.
+The three download buttons on that page open the test packages in
+Try-Clutch. The GitHub README points to the published release instead.
+Those GitHub links start working after the release workflow succeeds.
+
+INSIDE
+
+  clutch/              The complete repository, including .github/
+  Clutch.bundle        Git history for the publisher or a local clone
+  Try-Clutch/          Signed Android preview, Windows companion and
+                       browser extension with SHA-256 checksums
+  Guide/               Offline documentation
+  README-preview.html  Local home page, built from the repository README
+
+TRY IT
+
+The GitHub edition uses Plus Jakarta Sans. Clutch Preview is signed for
+testing and has its own application ID. The original app and decks stay
+on your phone. They do not transfer automatically. The Windows EXE is
+portable and unsigned. Only test on a trusted private connection.
+
+Hinglish guide ke liye clutch/docs/SETUP-HI.txt kholo. Pehli baar live
+jaane se pehle local recording bana kar mic aur scenes check karo.
+
+PUBLISH
+
+You need Git, GitHub CLI (gh), Python 3.10+ and a JDK with keytool.
+Use the PC where you will keep your Android signing backup. Make sure
+GitHub Actions is enabled. Read Guide/docs-RELEASING.html before publishing.
+
+From the extracted folder, open a terminal and run
+
+  cd clutch
+  gh auth login
+  python tools/publish.py
+
+The last command previews the About description and topics. Use the
+raimohan account on GitHub.com and choose HTTPS. On macOS or Linux,
+use python3 if your installation requires it.
+
+For the first release, after reviewing the project, run
+
+  python tools/publish.py --apply --create --setup-signing --release
+
+This can create a public repository if missing. Omit --create if you only
+want to use an existing repository. The command updates About and topics,
+pushes source and tags v2.1.0. It does not force-push. The first signing
+setup saves a private key and password in .clutch-signing in your home
+folder and sends them to the repository's Actions secrets. Back up that
+folder privately. Never add it to Git.
+
+Watch https://github.com/raimohan/clutch/actions for the check and release
+jobs. When they succeed, open https://github.com/raimohan/clutch/releases.
+For the GitHub social card, upload clutch/docs/brand/social-preview.png
+under Settings > General > Social preview.
+
+Do not upload this entire ZIP to GitHub. Only the contents of clutch/
+belong in the repository. For a working copy with history, use
+
+  git clone Clutch.bundle Clutch-local
+
+The repository has no blanket open-source license. See clutch/NOTICE.md
+and choose your intended license before granting redistribution rights.

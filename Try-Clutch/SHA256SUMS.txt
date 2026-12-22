@@ -1,0 +1,3 @@
+6eabf78e07962e18f243e2062eb22dd9db6dcc4148893fd44c71172e2d26b6a0  Clutch-Preview-2.1.0.apk
+e5c9e56121bbe9f3ade9190cc56686d5b51ea8bd5a104ca1c16c5122ebd70f39  Clutch-Tabs-2.0.0.zip
+c8f7f20f60acbed5ee007f695ef25045a9a51da9dd36f6983a17a4c82cbb09df  Clutch-Windows-x64-2.0.0.zip
