@@ -1,0 +1,92 @@
+CLUTCH  2.1   /   Quick setup     •     Android + Windows x64
+============================================================
+
+Pehle stream band rakh kar test karo. OBS idle ho tab bhi Clutch kaam karta hai.
+
+1   GitHub Release se Clutch-Android-2.1.0.apk install karo.
+    Agar purana personal Clutch hai toh use uninstall mat karna. Naya app
+    alag install hoga. Saved buttons dono apps mein alag rahenge.
+    Android 8+ aur updated Android System WebView chahiye.
+    Agar Clutch Desktop 2.0 pehle se hai, use badalne ki zaroorat nahi.
+
+2   Jis phone mein Clutch hai, use data cable se PC par lagao. Mobile Settings
+    mein USB tethering ON karo. Wi-Fi use kar rahe ho toh phone aur PC ko ek
+    hi router par rakho. Different networks ke liye neeche VPN option hai.
+
+3   PC par OBS > Tools > WebSocket Server Settings mein server aur
+    authentication ON karo. Apply dabao. Port yaad rakho, usually 4455.
+    Show Connect Info ka password aur QR private rakho.
+
+4   Clutch-Windows-x64-2.0.0.zip extract karo. Clutch-Desktop.exe normal
+    user ki tarah run karo. Is portable app mein Windows publisher
+    signature nahi hai. Admin access ki zaroorat nahi hai.
+    Browser panel aur console ko stream par mat dikhana. Console open rakho.
+
+5   Panel mein USB / Ethernet ka active adapter chuno. Wi-Fi ke liye us
+    router se connected adapter chuno. OBS port match karke Show pairing QR
+    dabao. Phone par USB ya Wi-Fi > Scan QR code. Dono par same code aaye
+    tabhi PC par Allow phone dabao.
+
+6   Phone par Scan OBS code dabao ya OBS WebSocket password bharo. Connect
+    to OBS dabao. Sirf PC apps chahiye toh Use PC controls only choose karo.
+
+Pehla test
+  Settings > Choose mic se sahi input chuno. Ek tap mute, agla tap unmute.
+  OBS mixer par check karo. Pehle 15-second ki test recording bana lo.
+  Monitor mein OBS ka current scene dikhega. Video ka preview sampled hai.
+  Koi sound phone se nahi bajta. YouTube Watch alag player kholta hai.
+
+Apna deck
+  Main deck naam par tap karo. New deck se khaali page khulega. Duplicate
+  se usi layout ki copy banegi. Har deck mein 9 jagah hain. Left ya right
+  swipe se decks badalte hain. Layout aur last deck isi phone par save hote hain.
+
+  Deck > Edit mein koi bhi button drag karo. Doosre button par drop karoge
+  toh dono ki jagah badlegi. Khaali jagah par drop karoge toh button move hoga.
+  Doosre deck par le jaane ke liye drag karte hue grid ke left ya right kinare
+  par aadha second ruko. Naya page aate hi apni jagah par drop karo.
+  Ya phir Edit > button > Move, deck ka naam chuno aur nayi jagah tap karo.
+  Done se regular controls wapas milenge.
+
+  Edit mein button ko tap karne se action aur naam badal sakte ho. Mic bhi ek
+  normal key hai. Edit > button > OBS controls > Mic se aur decks mein laga lo.
+
+  Full screen ke liye Deck mein upar rotate ke paas expand icon dabao.
+  Ab sirf 9 keys dikhengi. Swipe left/right yahan bhi kaam karega.
+  Bahar aane ke liye kisi key se neeche swipe karo ya Android Back dabao.
+  Settings > Big mic se sirf mic wala mode bhi milta hai.
+
+  Apps mein + se shortcut add kar sakte ho.
+  Missing app ke liye PC panel > Add a portable app > local .exe ka path.
+  Explorer mein file par right-click > Copy as path. Ye PC par save hota hai.
+
+Safe switching
+  Hide output first se video black hone ka OBS check hota hai, phir app
+  khulta hai. Mic aur desktop audio alag hain. Private baat ke liye mic mute
+  karo. Game par wapas Switch only se aao, PC check karo, phir Restore karo.
+  Switch only par display capture mein khula hua app live dikh sakta hai.
+  Clutch Black scene khaali rakho. Recording aur stream dono par test karo.
+
+Agar connection fail ho
+  • Cable badalne ya tethering dobara ON karne par IP badal sakta hai.
+    PC par ipconfig mein active Ethernet adapter ki IPv4 Address line dekho.
+    Default Gateway, vEthernet ya purana address use mat karo.
+    PC panel > Unpair & stop > Refresh > correct adapter > Show pairing QR.
+  • PC se pair nahi ho raha hai toh Windows Firewall mein sirf is program ko
+    trusted connection par allow karo. Desktop ka phone port TCP 45920 hai.
+    Firewall off mat karo. Router port forwarding ki zaroorat nahi hai.
+  • Pair ho gaya par OBS nahi chal raha hai toh OBS server, port aur password
+    check karo. OBS is PC par khula hona chahiye.
+  • Dusre phone ya network par Tailscale dono devices par connect karo.
+    PC ka Tailscale adapter aur phone par VPN option chuno.
+  • Sirf OBS chahiye toh Connect to OBS directly use kar sakte ho.
+    Trusted local network ya Tailscale par PC ki current IPv4 aur OBS port
+    use karo. Apps, Windows audio aur chat ke liye Desktop chahiye.
+
+Optional
+  Specific browser tabs ke liye BROWSER-TABS.txt padho. Public chat aur
+  subscriber count ke liye PC panel mein YouTube Data API v3 key, phone
+  par Monitor > Add stream link. Key ka quota lagta hai.
+
+Quit se desktop access band hota hai. Naye PC session ke liye naya QR scan
+karo. Phone par saved buttons rahenge. Connection ka code kabhi share mat karo.

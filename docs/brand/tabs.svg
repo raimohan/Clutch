@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="76" viewBox="0 0 280 76" role="img" aria-label="Clutch Tabs, Chromium  ·  ZIP">
+  <rect x="0.75" y="0.75" width="278.5" height="74.5" rx="15" fill="#101815" stroke="#294137" stroke-width="1.5"/>
+  <g transform="translate(14 18)"><g stroke="#65ecb6" stroke-width="2.6" fill="none" stroke-linecap="round"><rect x="4" y="10" width="27" height="24" rx="5"/><path d="M10 17h14M13 5h16a7 7 0 0 1 7 7v14"/></g></g>
+  <g font-family="Arial, Liberation Sans, sans-serif">
+    <text x="64" y="34" font-size="21" font-weight="bold" letter-spacing="-.65" fill="#fbfffd">Clutch Tabs</text>
+    <text x="64" y="54" font-size="14" fill="#aec3ba">Chromium  ·  ZIP</text>
+  </g>
+  <path d="M246 25v17m-7-7 7 7 7-7m-17 10v4q0 2 2 2h16q2 0 2-2v-4" stroke="#74ebba" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

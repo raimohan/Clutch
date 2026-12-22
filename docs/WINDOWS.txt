@@ -1,0 +1,21 @@
+Clutch Desktop 2.0  /  Windows x64
+https://github.com/raimohan/clutch
+
+1. Extract the entire ZIP. Open Clutch-Desktop.exe in your normal Windows
+   account. This portable build is unsigned. Keep the console open.
+2. Connect the phone with USB tethering or a trusted Wi-Fi network.
+3. In OBS Studio, open Tools > WebSocket Server Settings. Enable the
+   server and authentication. Note the port. The default is 4455.
+4. In the local Clutch panel, select the adapter that reaches the phone.
+   Match the OBS port and choose Show pairing QR.
+5. Scan from the Android app and compare both codes before clicking
+   Allow phone. Enter the OBS password on the phone or scan its OBS code.
+6. Choose your microphone in Settings. Test mute and restore in a short
+   local recording before going live.
+
+Keep the panel, QR and passwords off stream. Leave the firewall enabled.
+Use only a trusted private link. Do not forward ports on your router.
+Unpair & stop revokes the phone. Quit stops the companion.
+
+The Clutch-Tabs folder is optional. See BROWSER-TABS.txt for setup.
+For help visit https://github.com/raimohan/clutch#quick-start

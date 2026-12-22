@@ -1,0 +1,35 @@
+CLUTCH TABS    /    Optional extension
+
+Use this only if you want to select an individual browser tab. To focus the
+browser itself, use Apps. To open a saved URL, use Website. Both work without
+the extension.
+
+1. Extract the Windows ZIP to a permanent folder. Keep the Clutch-Tabs
+   subfolder in place. If using the source kit, the folder is named extension.
+2. Open the extensions page in the browser you want to control.
+
+   Chrome    chrome://extensions
+   Edge      edge://extensions
+   Brave     brave://extensions
+
+3. This is an unpacked extension. Review its files before loading.
+   If your browser allows it, enable Developer mode, choose Load unpacked and
+   select the folder that contains manifest.json. No remote debugging needed.
+4. In the Clutch Desktop panel, expand Connect browser tabs and click Copy key.
+   Open Clutch Tabs from your browser toolbar. Paste the key and click Connect.
+   Repeat for any other browser you want to pair.
+5. On the phone, choose Apps > Tabs. Search by title and tap the desired tab.
+   Choose Hide output first to protect the main OBS picture or Switch only to
+   leave it unchanged. Windows may keep a different window in the foreground.
+
+The extension asks for tabs permission. Titles can contain private information.
+It sends regular HTTP(S) tab titles and tab IDs to the local companion, plus
+the browser name. It excludes incognito tabs, the Clutch panel and internal
+browser pages. No tab contents or browser history are requested. A list is
+limited to 250 regular tabs per browser connection. A closed tab must be
+opened again. Save an HTTPS website button for a permanent shortcut.
+
+To stop sharing, click Disconnect in the extension or remove the extension.
+Pair again after restarting the browser or Clutch Desktop. Never share the
+session key. Use this only in browser profiles whose titles you want visible
+on the paired phone.

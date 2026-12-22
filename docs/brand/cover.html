@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Clutch · Project cover</title>
+<style>
+@font-face{font-family:Jakarta;src:url(../../web/PlusJakartaSans.ttf);font-weight:200 800}
+*{box-sizing:border-box}
+body{margin:0;display:grid;place-items:center;width:100vw;height:100vh;font-family:Jakarta,sans-serif;background:transparent;color:#f7fffb}
+main{position:relative;isolation:isolate;width:1280px;height:468px;overflow:hidden;border-radius:32px;background:
+ radial-gradient(ellipse at 78% 104%,#146346ba,transparent 39%),
+ radial-gradient(ellipse at 62% -15%,#145e4a88,transparent 49%),
+ linear-gradient(125deg,#111615,#080c0b 40%,#0a211c 98%)}
+main:before{content:"";position:absolute;inset:0;background:radial-gradient(#c0ffdf77 0.88px,transparent 1px) 0 0/14px 14px;mask-image:linear-gradient(105deg,transparent 25%,#000a 57%,#000 100%);z-index:-2}
+main:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1.2px #d5ffea26;border-radius:inherit;pointer-events:none}
+.copy{position:absolute;left:74px;top:96px;z-index:2}
+h1{display:flex;align-items:center;gap:19px;font-size:111px;line-height:1.05;font-weight:800;letter-spacing:-8px;margin:0 0 28px -7px}
+h1 svg{width:102px;transform:translateY(7px)}
+p{font-size:36px;font-weight:530;line-height:1.21;letter-spacing:-1.7px;margin:0}
+em{font-style:normal;color:#67f3b8}
+.meters{display:grid;gap:4px;margin-top:41px;width:342px}
+.meters div{display:flex;gap:4px}
+.meters i{width:9px;height:8px;background:#27342f;transform:skewX(-14deg);border-radius:1px}
+.meters i.on{background:#46e6a3;box-shadow:0 0 8px #31ffb744}
+.meters i.warn{background:#ffcf72}.meters i.hot{background:#ff747e}
+.hardware{position:absolute;top:74px;right:67px;width:671px;padding:4px;border-radius:53px;
+ transform:perspective(1550px) rotateZ(-8deg) rotateY(-13deg) rotateX(13deg);
+ background:linear-gradient(136deg,#4a6a5f 1%,#dffff4 10%,#45564e 32%,#2b3631 56%,#86a197 82%,#304238 95%);
+ box-shadow:0 2px 1px #91ad9e,0 5px 0 #22382f,0 9px 0 #31463d,0 10px 1px #0e1713,0 19px 31px #000b,0 48px 45px #02080691}
+.bezel{background:black;padding:11px 15px;border-radius:49px;position:relative;box-shadow:0 0 0 1px #0a0e0d,inset 0 1px 2px #ccffed65}
+.bezel:after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(120deg,#d5ffef13,transparent 28%,transparent 60%,#f9fffc07)}
+.bezel img{display:block;width:100%;border-radius:36px}
+.knob{height:6px;background:linear-gradient(#a2afb0,#4e5856);position:absolute;top:-5px;width:47px;left:161px;z-index:-1;border-radius:5px}
+.knob+ .knob{width:81px;left:294px}
+#trace{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.social{height:640px;border-radius:0}.social .copy{top:179px}.social .hardware{top:163px}
+</style>
+<main>
+<svg id="trace" viewBox="0 0 1280 468" preserveAspectRatio="none"></svg>
+<section class="copy">
+<h1><svg viewBox="0 0 69 48" aria-hidden="true"><path fill="#63efb3" d="M16 0H29L13 48H0Z M36 0H49L33 48H20Z M56 0H69L53 48H40Z"/></svg>Clutch</h1>
+<p>Your OBS deck.<br><em>Right in your pocket.</em></p>
+<div class="meters"><div></div><div></div></div>
+</section>
+<section class="hardware"><i class="knob"></i><i class="knob"></i><div class="bezel"><img src="../screenshots/landscape.png" alt="Clutch in landscape mode"></div></section>
+</main>
+<script>
+if(location.hash==="#social")document.querySelector("main").classList.add("social");
+document.querySelectorAll(".meters div").forEach((d,i)=>{
+  for(let x=0;x<26;x++) d.insertAdjacentHTML("beforeend",'<i class="'+(x>22-3*i?'':x>21?'hot':x>17?'warn':'on')+'"></i>');
+});
+for(let i=0;i<18;i++){
+ const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+ path.setAttribute('d','M420 '+(570-i*5)+'C600 '+(399-i*17)+', 673 '+(185-i*14)+',860 '+(210-i*4)+' S1210 '+(330-i*11)+',1410 '+(11-i*19));
+ path.setAttribute('stroke','#42d59a');path.setAttribute('fill','none');path.setAttribute('opacity',.08+i*.009);document.querySelector('#trace').appendChild(path);
+}
+</script></html>
