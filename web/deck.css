@@ -1,0 +1,239 @@
+/* Clutch 2 · tactile controls, a single editing surface, and a persistent microphone. */
+body{--dock:92px;--tile:#171717;--face:#202020;--rim2:#353535;--amber:#f2bd67;--sides:16px;--nav:64px}
+body[data-theme=slate]{--tile:#1d232a;--face:#2a323c;--rim2:#3d4755}
+body[data-theme=light]{--tile:#f5f6f7;--face:#fff;--rim2:#cbd1da;--amber:#935c0c}
+button{touch-action:manipulation;font-weight:500;border-radius:10px}
+button:not(:disabled):active{transform:scale(.982);filter:brightness(1.3)}
+button svg{stroke-width:1.72}
+h2{margin:0;font-size:23px;letter-spacing:-.65px;font-weight:500}
+.connect{padding:30px 24px;gap:18px}
+.brand{font-size:24px;gap:9px}
+.intro h1{margin:36px 0 20px;font-size:32px;letter-spacing:-1.3px}
+#networkHint{margin:16px 1px 6px;min-height:3.5em;font-size:14px}
+#credentials{display:grid;gap:14px}
+.network button{padding:8px;gap:6px;border-radius:8px}
+.network{border-radius:11px}
+.scan{margin-top:14px;border:none;gap:12px;border-radius:13px}
+.scan svg{color:inherit}
+#scanNote{font-size:12px;text-align:center}
+#manual{gap:10px;min-height:49px;border-color:var(--border);background:transparent}
+#pairedPanel{margin:13px 0;padding:17px;background:var(--panel);border:1px solid var(--border);border-radius:16px}
+#pairTitle{display:block;color:var(--ok);font-size:17px;margin:0 0 9px}
+#pairCode{margin-top:11px;font-size:29px;font-variant-numeric:tabular-nums;letter-spacing:5px;text-transform:uppercase}
+#pairedPanel button{padding:0;min-height:32px;margin-top:6px;color:var(--muted)}
+#feedback{line-height:1.36}
+#app:not(.focused){display:grid;grid-template-columns:100%;grid-template-rows:50px minmax(0,1fr) var(--dock) var(--nav);grid-template-areas:"header" "main" "footer" "nav"}
+header{border:0;padding:0 9px 0 13px}
+#status{padding:0 5px;gap:13px}
+#status .brandmark{height:17px;width:20px}
+#signal{font-size:12px}
+#running{justify-content:center;flex-direction:column;gap:0;line-height:1.38;font-size:13px}
+#running>span:not(.timer){font-size:12px;color:var(--faint)}
+header .square{width:41px;color:var(--muted)}
+header svg{height:20px;width:20px}
+header .timer svg{height:14px;width:14px}
+nav{border:0;align-items:stretch;height:var(--nav);padding:3px 7px 6px}
+nav button{min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border:0;color:var(--faint);font-size:11.5px;gap:5px;padding:0;border-radius:12px}
+nav button.active{color:var(--text);background:var(--panel);border:0}
+nav button svg{width:23px;height:23px}
+#main{min-height:0;display:flex;align-content:initial;padding:0 var(--sides) 10px;gap:11px;grid-template-columns:none;overflow:auto}
+#main[data-tab=Deck]{padding:0 var(--sides);display:flex;overflow-y:auto}
+.deskGrid{width:100%;min-height:312px;height:100%;display:flex;flex-direction:column;gap:13px;padding:7px 0 2px;max-width:780px;margin:0 auto;flex:none}
+.deckBar,.deckName b,.pageArrows,.bar,.nowPlaying{display:flex;align-items:center;gap:8px}
+.deckBar{min-height:54px;flex:none}
+.deckName{min-width:0;flex:1;align-items:flex-start;flex-direction:column;gap:3px;padding:0;background:transparent;text-align:left}
+.deckName b{font-size:25px;line-height:1.2;letter-spacing:-.9px;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;gap:6px}
+.deckName b svg{color:var(--muted)}
+.deckName>span{color:var(--muted);font-size:13px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.private .deckName>span{color:var(--amber)}
+.pageArrows{gap:0;color:var(--muted)}
+.pageArrows small{font-size:12px}
+.pageArrows .square{width:34px}
+.mini{min-height:38px;padding:6px 13px;border-radius:20px;font-size:13px;gap:7px;background:var(--panel);border:1px solid var(--border)}
+.mini svg{width:16px;height:16px}
+.mini.primary{background:var(--strong)}
+.keypad{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:11px;min-height:0}
+.cap{background:linear-gradient(155deg,var(--face),var(--tile) 74%);border:1px solid var(--rim2);border-radius:19px;box-shadow:0 3px 0 var(--surface),inset 0 1px 0 #ffffff08;min-height:0;flex-direction:column;justify-content:center;align-items:center;gap:clamp(8px,1.6vh,18px);position:relative;min-width:0;padding:4px 5px;transition:transform 75ms,background 80ms}
+.cap>svg{height:clamp(27px,8.6vw,42px);width:clamp(27px,8.6vw,42px);stroke-width:1.55}
+.capName{font-size:clamp(12px,3.55vw,17px);font-weight:500;letter-spacing:-.16px;line-height:1.23;overflow-wrap:anywhere;max-width:100%;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.cap.red>svg{color:var(--hot)}
+.cap.gold>svg{color:var(--amber)}
+.cap.green>svg{color:var(--ok)}
+.cap.lit{border-color:var(--ok)}
+.cap.lit.red{background:#53181d;color:white;border-color:#cc4d54}
+.cap.lit.red .led{background:var(--hot)}
+.cap.empty{box-shadow:none;background:var(--surface);color:var(--faint);border:1px dashed var(--rim2)}
+.cap.empty>svg{width:25px;height:25px}
+.cap:active:not(:disabled){transform:translateY(2px) scale(.97);box-shadow:none}
+.cap .badge{position:absolute;top:10px;right:10px;color:var(--muted)}
+.cap .badge i{display:block}
+.editing .cap{touch-action:none;border-style:dashed}
+.cap.selectedCap,.cap.destination,.editing .cap:hover{border:1px solid var(--accent);background:var(--key)}
+.cap.dragging{position:relative;opacity:.92;pointer-events:none;z-index:4;transition:none;box-shadow:0 4px 24px #0006}
+#app:not(.focused) footer{padding:12px var(--sides) 8px;border:0;gap:10px}
+#app:not(.focused) .mic{min-height:0;flex:1;gap:11px;justify-content:center;border-radius:16px 0 0 16px;padding:6px 4px 6px 10px}
+#app:not(.focused) .mic b{font-size:17px;line-height:1.1;font-weight:500}
+#app:not(.focused) .mic small{font-size:11px;opacity:.86}
+#app:not(.focused) .mic.on{background:#0b4a35;border-color:#297b5b}
+#app:not(.focused) .mic.off{background:#9f2431;border-color:#c53d4d}
+#choose{margin-left:-11px;min-width:40px;width:41px;background:var(--key);border-radius:0 15px 15px 0}
+#mic.on+#choose,#mic.off+#choose{background:#0b4a35;border:1px solid #297b5b;border-left-color:#ffffff22;color:white}
+#mic.off+#choose{background:#9f2431;border-color:#c53d4d}
+#shield{width:31%;background:var(--panel);border:1px solid var(--border);font-size:12px;gap:4px;padding:4px;flex-direction:column;border-radius:16px}
+#shield.covered{background:#edbd67;border-color:transparent;color:#231600}
+#panel,#lost{inset:0 0 calc(var(--dock) + var(--nav))}
+#panel{background:var(--scrim);padding:0 6px}
+.sheet{border-radius:20px;max-height:98%;margin:0 auto}
+.sheethead{padding:6px 6px 6px 17px;min-height:50px}
+#detail{padding:14px;overscroll-behavior:contain}
+#notice{bottom:calc(var(--nav) + var(--dock) + 7px);max-width:91%;font-size:13px;border-radius:12px;line-height:1.3;text-align:center}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.choices button{gap:11px;justify-content:flex-start;padding:11px;font-size:13px;min-height:54px}
+.choices svg{width:21px;color:var(--muted)}
+.row label{flex:1}
+#detail .row:has(#capTitle){align-items:flex-end}
+#detail .row button.mini{flex:none}
+.bar{min-height:52px;flex:none}
+.bar h2{flex:1;display:flex;align-items:center;gap:10px}
+.segments{padding:4px;display:flex;gap:4px;border-radius:13px;background:var(--panel)}
+.segments button{background:transparent;color:var(--muted);font-size:13px;min-height:37px;flex:1;padding:5px 3px;white-space:nowrap}
+.segments .chosen{background:var(--border);color:var(--text)}
+.subControls{padding:6px 0 5px;background:var(--base);position:sticky;top:0;z-index:2}
+#main .block{background:var(--surface);border:1px solid var(--panel);border-radius:16px;overflow:hidden;display:block}
+#main .blockhead{padding-left:14px;font-size:15px;min-height:44px}
+#main .blockbody{overflow:visible;gap:11px}
+#main .mixer .blockbody{gap:0}
+#main .channel{padding:6px 0 11px}
+#main .channelhead{height:43px}
+#main .sources .blockbody{gap:3px}
+.obsBody,#mixerBody{display:flex;flex-direction:column;gap:12px}
+.appsWrap{height:100%;display:flex;flex-direction:column;gap:10px}
+.pcList{overflow:auto;min-height:0;overscroll-behavior:contain}
+.appRow{display:flex;align-items:center;border-bottom:1px solid var(--panel);gap:4px}
+.appRow .square{color:var(--muted)}
+.appName{flex:1;background:transparent;text-align:left;justify-content:flex-start;padding:10px 3px;min-height:59px;gap:13px;overflow:hidden}
+.appName>span:nth-child(2){min-width:0;flex:1;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.appName small{display:block;font-size:11px;color:var(--muted);margin-top:4px}
+.appName .led{margin:4px;flex:none}
+.appLogo{width:34px;height:34px;display:inline-flex;flex:none;align-items:center;justify-content:center;font-size:16px;border-radius:9px;background:var(--panel);color:var(--muted)}
+.appLogo:has(img){background:none}
+.appLogo img{display:block;width:100%;height:100%;object-fit:contain}
+.cap .appLogo{width:39px;height:39px}
+.search{display:flex;align-items:center;gap:9px;padding:0 12px;border-radius:11px;background:var(--panel);color:var(--muted)}
+.search input:not([type=range]):not([type=checkbox]){background:none;padding:10px 0;border:0;color:var(--text)}
+.emptyPC{margin:auto;text-align:center;color:var(--muted);padding:24px}
+.emptyPC h2{margin-top:18px;color:var(--text)}
+.emptyPC p{font-size:14px;max-width:300px;margin:10px auto 19px}
+.monitorScreen{height:100%;display:flex;flex-direction:column;gap:12px;min-height:372px}
+.monitorFrame{width:100%;aspect-ratio:16/9;background:var(--surface);border-radius:14px;border:1px solid var(--border);overflow:hidden;position:relative;display:flex;justify-content:center;align-items:center;color:var(--faint);font-size:13px}
+.monitorFrame img{width:100%;height:100%;object-fit:contain;background:black}
+#previewState{font-size:12px;color:var(--muted)}
+.nowPlaying{justify-content:space-between;padding-top:11px}
+#monitorName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.youtubePane{border-top:1px solid var(--border);min-height:165px;display:flex;flex-direction:column;flex:1}
+.youtubePane h2{font-size:18px}
+.youtubePane h2 svg{color:var(--hot)}
+#chatRows{overflow:auto;padding:7px 0 0;min-height:64px;font-size:14px;overflow-wrap:anywhere}
+#chatRows b{color:var(--ok)}
+#chatRows p{margin:4px 0}
+#chatRows>button{margin:4px 0}
+#app.focused #panel,#app.focused #lost{inset:0}
+@media (max-width:365px),(max-height:665px) and (orientation:portrait){
+ body{--sides:10px;--dock:76px;--nav:56px}
+ #app:not(.focused){grid-template-rows:43px minmax(0,1fr) var(--dock) var(--nav)}
+ .deskGrid{gap:8px;padding-top:0}
+ .keypad{gap:8px}
+ .deckBar{min-height:47px}
+ .deckName b{font-size:20px}
+ .deckName>span{font-size:12px}
+ .cap{gap:6px;border-radius:15px}
+ .cap>svg{width:26px;height:26px}
+ #app:not(.focused) .mic{gap:6px}
+ #app:not(.focused) .mic small{font-size:10px}
+ #app:not(.focused) .mic b{font-size:15px}
+ .choices button{font-size:12px;padding:8px;gap:6px}
+ #status .brandmark{display:none}
+ header .square{width:37px}
+ .pageArrows small{display:none}
+ .appRow .appName{min-height:50px}
+}
+@media(min-width:680px){
+ #main .obsBody,#main #mixerBody .mixer .blockbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;column-gap:16px}
+ #main .obsBody>:only-child{grid-column:1/-1}
+ .pcList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+ .monitorScreen{display:grid;grid-template-columns:1.3fr 1fr;gap:23px}
+ .youtubePane{border-top:0}
+ .monitorFrame{max-height:calc(100vh - 160px)}
+}
+@media(orientation:landscape) and (max-height:600px){
+ body{--nav:0px;--dock:67px;--sides:12px}
+ #app:not(.focused){grid-template-areas:"nav main header" "nav main footer";grid-template-columns:72px minmax(0,1fr) minmax(175px,26%);grid-template-rows:90px minmax(0,1fr)}
+ #app:not(.focused) nav{height:100%;flex-direction:column;gap:2px;padding:5px 4px;border-right:1px solid var(--panel);justify-content:space-around}
+ nav button{padding:0;min-height:0;gap:3px;font-size:10.5px}
+ nav button svg{width:20px;height:20px}
+ #app:not(.focused) header{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:36px 42px;align-content:center;padding:0 8px;justify-items:center;border:0}
+ #app:not(.focused) #running{grid-area:1 / 2 / 2 / 4;align-self:center;justify-self:end;padding-right:4px;font-size:10px}
+ #app:not(.focused) #status{grid-area:1 / 1 / 2 / 2;padding:0}
+ #status .brandmark{display:none}
+ #app:not(.focused) footer{padding:0 8px 9px 4px;display:grid;grid-template-rows:1fr minmax(46px,21%);grid-template-columns:minmax(0,1fr) 39px;gap:8px 0;min-height:0}
+ #app:not(.focused) #mic{flex-direction:column;justify-content:center;gap:8px;align-items:center;padding:2px}
+ #app:not(.focused) .mic>span{max-width:100%;flex:none;text-align:center}
+ #app:not(.focused) .mic b{font-size:16px}
+ #app:not(.focused) .mic small{font-size:11px}
+ #app:not(.focused) #shield{width:100%;grid-column:1/-1;gap:7px;flex-direction:row}
+ #choose{width:39px;min-width:0;margin-left:-1px}
+ .deskGrid{padding-top:3px;gap:8px;min-height:235px}
+ .deckBar{min-height:40px}
+ .deckName{gap:1px}
+ .deckName b{font-size:19px}
+ .deckName>span{font-size:11px}
+ .keypad{gap:9px}
+ .cap{border-radius:14px;gap:6px;padding:4px}
+ .cap>svg{width:25px;height:25px}
+ .cap .appLogo{width:27px;height:27px}
+ .capName{font-size:13px}
+ .cap .badge{top:7px;right:7px}
+ #main .obsBody{display:flex}
+ #main #mixerBody .mixer .blockbody{display:flex}
+ .pcList{display:block}
+ .monitorScreen{display:flex;min-height:0;height:auto}
+ .monitorFrame{max-height:none}
+ #app:not(.focused) #panel,#app:not(.focused) #lost{inset:0 max(175px,26%) 0 0}
+ .sheet{max-height:100%;border-radius:16px}
+ #notice{bottom:9px;max-width:60%}
+ .connect{grid-template-columns:1.2fr 1fr;gap:24px}
+ .intro h1{font-size:24px;margin:13px 0}
+ #networkHint{margin:10px 0}
+ #main{padding-top:4px}
+ .subControls{padding-top:2px}
+}
+@media(orientation:landscape) and (max-height:318px){
+ .cap{flex-direction:row;gap:7px}
+ .capName{font-size:11px}
+ .cap>svg,.cap .appLogo{width:20px;height:20px}
+ .keypad{gap:6px}
+}
+
+#app.focused #main,#app.focused nav,#app.focused footer button:not(.mic){display:none}
+
+#pcAudioQuick{flex:1;border-radius:16px}
+.appsOnly #shield{width:45%}
+.appsOnly #focus{visibility:hidden}
+#app.appsOnly #status{opacity:1}
+@media(orientation:landscape) and (max-height:600px){
+ #app.appsOnly #pcAudioQuick{grid-column:1/-1;flex-direction:column}
+ #app.appsOnly #shield{width:100%}
+}
+
+#micLevel{position:absolute;left:0;bottom:0;transform:scaleX(0);transform-origin:left;width:100%;height:3px;background:#68e6ae;pointer-events:none}
+#app.focused #micLevel{height:5px}
+#mic:not(.on) #micLevel{display:none}
+#notice{padding:9px 14px}
+#app:not(.focused) .mic>span{overflow:hidden}
+#status:disabled{pointer-events:none}
+#detail .search{position:sticky;top:-14px;z-index:1;border:1px solid var(--border)}
+@media(orientation:landscape) and (max-height:600px){
+ #app:not(.focused) #mic>span {width:100%}
+ #app:not(.focused) header #running>span {font-size:11px}
+ .connect{width:min(100%,885px)}
+}

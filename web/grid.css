@@ -1,0 +1,120 @@
+/* Deck 2.1. The grid always has three real rows and three real columns. */
+#deckFull{display:none}
+#app.deckView:not(.focused) #deckFull{display:inline-flex}
+#app.deckView:not(.focused) #focus,#app.deckView:not(.focused) footer{display:none}
+#app.deckView:not(.focused){
+    --dock:0px;
+    grid-template-columns:100%;
+    grid-template-areas:"header" "main" "nav";
+    grid-template-rows:49px minmax(0,1fr) var(--nav)
+}
+#app.deckView:not(.focused) #main{display:flex;overflow:hidden;touch-action:none;padding:0 var(--sides) 10px}
+#app.deckView:not(.focused) .deskGrid{min-height:0;min-width:0;max-width:100%;height:100%}
+.deckName b span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.deckName{min-height:0}
+.deckBar{gap:8px}
+.deckBar>.mini{flex:none}
+.deckName b svg{flex:none}
+.pageViewport{position:relative;min-width:0;min-height:0;flex:1;display:flex;isolation:isolate;overflow:hidden;touch-action:none;margin:-2px -1px -4px;padding:2px 1px 4px}
+.pageViewport .keypad{flex:1;position:relative;min-width:0;min-height:0;touch-action:none}
+.pageViewport .keypad.peek{position:absolute;inset:2px 1px 4px;pointer-events:none;will-change:transform}
+.pageViewport .cap,.cap.floatingKey{touch-action:none;overflow:hidden;-webkit-user-drag:none;user-select:none;outline-offset:-3px}
+.cap>*{pointer-events:none}
+.pageViewport .sliding .cap:active{transform:none;filter:none}
+.cap .badge{display:flex}
+.cap small{font-size:12px;line-height:1.05;max-width:100%;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;color:inherit;opacity:.82;font-variant-numeric:tabular-nums}
+.cap.micTile.isOpen{background:linear-gradient(145deg,#0c513b,#083829);color:#fcfffd;border-color:#20795a}
+.cap.micTile.isMuted{background:linear-gradient(145deg,#9c2934,#751824);border-color:#ce4753;color:white}
+.cap.micTile.waiting{border-color:var(--amber);color:var(--amber)}
+.cap.micTile>svg{color:inherit}
+.cap.micTile.guarding:before{content:"";position:absolute;bottom:0;left:0;height:4px;background:white;animation:hold 480ms linear forwards}
+.cap .tileLevel{position:absolute;bottom:0;left:0;right:0;height:4px;overflow:hidden}
+.cap:not(.isOpen) .tileLevel{display:none}
+.tileLevel i{width:100%;height:100%;background:#67e4b0;transform:scaleX(0);transform-origin:left;display:block}
+.cap.coveredKey,.coveredKey{background:#edbd67;color:#241900;border-color:transparent}
+.cap.coveredKey .led{background:#241900}
+.cap.lit.red>svg{color:#ff8d96}
+.cap.waiting>svg{color:var(--amber)}
+.cap.empty{background:var(--surface)}
+#app.deckView:not(.focused) #panel,#app.deckView:not(.focused) #lost{inset:0}
+#app.deckView #panel{padding:0 7px 7px}
+#app.deckView #panel .sheet{border-radius:19px}
+#app.deckView #notice{bottom:calc(var(--nav) + 9px)}
+#pageFlash{position:absolute;left:50%;transform:translateX(-50%);bottom:max(14px,4vh);padding:10px 16px;background:#080808ed;color:#fafafa;border:1px solid #ffffff30;font-size:13px;box-shadow:0 4px 24px #0005;max-width:90%;width:max-content;pointer-events:none;border-radius:26px;z-index:2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;animation:flashIn .15s ease-out}
+@keyframes flashIn{from{opacity:0;translate:0 3px}}
+#app:not(.focused) .deskGrid.editing .cap{border:1px dashed var(--rim2)}
+#app:not(.focused) .editing .cap .badge{color:inherit;opacity:.56}
+#app:not(.focused) .editing .cap.destination,#app:not(.focused) .editing .cap.selectedCap{box-shadow:inset 0 0 0 2px var(--accent);border-color:transparent;filter:brightness(1.2)}
+.editing .cap.sourceSlot{opacity:.22}
+.cap.floatingKey{position:fixed;top:0;left:0;pointer-events:none;transition:none;z-index:100;box-shadow:0 14px 35px #000a;border:1px solid var(--accent);opacity:.97;will-change:transform}
+.cap.floatingKey .badge{display:none}
+.pageViewport.edgeNext:after,.pageViewport.edgePrev:after{content:"";position:absolute;top:34%;bottom:34%;background:var(--text);width:4px;animation:edgeProgress 480ms linear forwards;z-index:5;pointer-events:none;border-radius:6px}
+.pageViewport.edgeNext:after{right:0}
+.pageViewport.edgePrev:after{left:0}
+@keyframes edgeProgress{from{transform:scaleY(.14);opacity:.3}to{transform:scaleY(1);opacity:1}}
+@media(orientation:landscape) and (max-height:600px){
+    /* Leave the entire width available for keys. Other tabs keep audio below. */
+    #app:not(.focused){grid-template-areas:"nav header" "nav main" "nav footer";grid-template-columns:66px minmax(0,1fr);grid-template-rows:44px minmax(0,1fr) 63px}
+    #app.deckView:not(.focused){grid-template-areas:"nav header" "nav main";grid-template-columns:66px minmax(0,1fr);grid-template-rows:43px minmax(0,1fr)}
+    #app:not(.focused) header{display:flex;align-items:center;padding:0 9px 0 14px}
+    #app:not(.focused) #running{flex:1;flex-direction:row;justify-content:center;gap:17px;padding-right:0}
+    #app:not(.focused) #running .timer{font-size:11px}
+    #app:not(.focused) header #status{flex-direction:row;gap:10px;align-items:center;justify-content:flex-start}
+    #app:not(.focused) header #status .brandmark{display:inline-block;width:18px;height:14px}
+    #app:not(.focused) footer{display:flex;gap:10px;padding:4px var(--sides) 7px}
+    #app:not(.focused) #mic{flex-direction:row;gap:10px;justify-content:center}
+    #app:not(.focused) #mic>span{width:auto;max-width:85%;text-align:left}
+    #app:not(.focused) #choose{margin-left:-11px}
+    #app:not(.focused) #shield{width:30%}
+    #app:not(.focused) #panel,#app:not(.focused) #lost{inset:0 0 63px 0}
+    #app:not(.focused) #notice{bottom:68px}
+    #app:not(.focused) #main{padding-top:1px}
+    #app.deckView:not(.focused) #main{padding:0 11px 8px}
+    #app.deckView:not(.focused) .deskGrid{gap:7px;padding:0}
+    .deckBar{min-height:39px}
+    .deckName{flex-direction:row;align-items:center;justify-content:flex-start;gap:12px}
+    .deckName b{flex-shrink:0;max-width:62%}
+    .deckName>span{min-width:0;font-size:12px;flex-shrink:1}
+    .cap{gap:5px}
+    .cap small{font-size:10px}
+    .cap .tileLevel{height:3px}
+    .mini{min-height:35px}
+    #app.deckView:not(.focused) #notice{bottom:10px}
+    #app.deckView #panel{padding-top:6px}
+}
+@media(max-width:360px) and (orientation:portrait){
+    .deckName b{font-size:19px}
+    #app.deckView:not(.focused){grid-template-rows:43px minmax(0,1fr) var(--nav)}
+    .deckBar{gap:4px}
+    .pageArrows .square{width:31px}
+}
+@media(orientation:landscape) and (max-height:350px){
+    #app.deckView:not(.focused) .cap{flex-direction:row;gap:8px;padding:3px}
+    .capName{font-size:12px;max-width:70%}
+    .cap .badge{top:5px;right:5px}
+    .cap .badge svg{width:13px;height:13px}
+    .cap small{font-size:10px}
+    .cap:has(small) .capName{max-width:44%}
+}
+#app.deckOnly.deckView:not(.focused){display:block;--nav:0px;--dock:0px;position:relative}
+#app.deckOnly.deckView:not(.focused) header,#app.deckOnly.deckView:not(.focused) nav,#app.deckOnly.deckView:not(.focused) footer,#app.deckOnly.deckView:not(.focused) .deckBar,#app.deckOnly.deckView:not(.focused) .deskGrid>button{display:none}
+#app.deckOnly.deckView:not(.focused) #main{position:absolute;inset:0;width:100%;height:100%;padding:clamp(8px,2.7vmin,18px);overflow:hidden}
+#app.deckOnly.deckView:not(.focused) .deskGrid{width:100%;max-width:none;padding:0;gap:0}
+#app.deckOnly .keypad{gap:clamp(8px,2.8vmin,18px)}
+#app.deckOnly .cap{flex-direction:column;gap:clamp(6px,2.45vmin,17px);border-radius:clamp(13px,4.8vmin,28px)}
+#app.deckOnly .cap .capName{font-size:clamp(13px,3.95vmin,22px);max-width:96%}
+#app.deckOnly .cap>svg,#app.deckOnly .cap .appLogo{width:clamp(23px,9.4vmin,54px);height:clamp(23px,9.4vmin,54px)}
+#app.deckOnly .cap small{font-size:clamp(11px,3.3vmin,16px)}
+#app.deckOnly .cap:has(small){gap:clamp(4px,1.65vmin,12px)}
+#app.deckOnly .cap:has(small)>svg{height:clamp(18px,7.4vmin,48px);width:clamp(18px,7.4vmin,48px)}
+#app.deckOnly .cap .badge{top:10px;right:11px}
+#app.deckOnly #notice{bottom:10px}
+@media(orientation:landscape) and (max-height:300px){
+    #app.deckOnly.deckView:not(.focused) .cap{flex-direction:row;gap:9px}
+    #app.deckOnly .cap .capName{max-width:63%;font-size:12px}
+    #app.deckOnly .cap .badge{top:4px;right:6px}
+}
+@media(prefers-reduced-motion:reduce){
+    #pageFlash,.pageViewport:after{animation:none!important}
+    .cap{transition:none}
+}

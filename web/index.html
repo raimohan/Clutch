@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src data:; connect-src ws:; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Clutch · OBS Remote</title>
+<link rel="preload" as="font" type="font/ttf" href="PlusJakartaSans.ttf" crossorigin>
+<link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="deck.css"><link rel="stylesheet" href="grid.css">
+</head>
+<body>
+<section id="setup">
+ <div class="connect">
+  <div class="intro">
+   <div class="brand"><i class="brandmark"></i>Clutch</div>
+   <h1>Connect your PC</h1>
+   <div class="network"><button type="button" data-go="usb" class="sel"><span data-icon="Usb"></span>USB</button><button type="button" data-go="lan"><span data-icon="Wifi"></span>Wi-Fi</button><button type="button" data-go="vpn">VPN</button></div>
+   <p class="hint" id="networkHint"></p>
+   <button id="scan" class="scan primary" data-go="scan"><span data-icon="ScanLine"></span>Scan QR code</button>
+   <p class="info" id="scanNote">Scan the code on your PC.</p>
+   <div id="pairedPanel" hidden><b id="pairTitle"></b><p class="info" id="pairHelp"></p><div id="pairCode" hidden></div><button data-go="unpair" class="flat">Disconnect PC</button></div>
+  </div>
+  <form id="login" autocomplete="off">
+   <button id="manual" type="button" class="subtle" data-go="manual">Connect to OBS directly<span data-icon="ChevronDown"></span></button>
+   <div id="credentials" hidden>
+   <div id="addressLine">
+   <div class="formrow"><label>PC address<input id="host" placeholder="192.168.1.20" inputmode="decimal" autocapitalize="off" required></label>
+   <label>Port<input id="port" type="number" inputmode="numeric" value="4455" min="1" max="65535" required></label></div>
+   </div><label>OBS WebSocket password<div class="secret"><input id="pass" type="password" autocomplete="off" placeholder="From Show Connect Info" required><button type="button" id="reveal" aria-label="Show password" data-go="reveal" data-icon="Eye"></button></div></label>
+   <label id="rememberLine" class="checkline"><input type="checkbox" id="remember" checked>Remember on this phone</label>
+
+   <button id="connect" class="primary" type="submit">Connect <span data-icon="ArrowRight"></span></button>
+   <button type="button" id="justApps" data-go="onlyPC" hidden>Use PC controls only</button>
+   </div>
+   <p role="status" id="feedback"></p>
+   <button type="button" id="cancel" data-go="cancel" hidden>Cancel connection</button>
+   <button type="button" id="saved" data-go="saved" hidden>Reconnect saved PC</button>
+   <button type="button" id="forget" class="flat" data-go="forget" hidden>Forget saved connection</button>
+  </form>
+ </div>
+</section>
+<section id="app" hidden>
+ <header>
+  <button data-go="status" id="status" title="Connection details"><i class="brandmark"></i><span id="signal"></span></button>
+  <div id="running"></div>
+  <button id="deckFull" data-go="fullDeck" title="Full-screen deck" aria-label="Full-screen deck" class="square flat" data-icon="Maximize"></button>
+  <button data-go="focus" id="focus" aria-label="Toggle mic focus" class="square flat" data-icon="Maximize"></button>
+  <button data-go="orientation" aria-label="Rotate screen" class="square flat" data-icon="RotateCwSquare"></button>
+  <button data-go="settings" aria-label="Settings" class="square flat" data-icon="Settings"></button>
+ </header>
+ <nav></nav>
+ <div id="main"></div>
+ <div id="panel" hidden>
+  <div class="sheet">
+   <div class="sheethead"><b id="title"></b><button class="flat square" data-go="close" aria-label="Close" data-icon="X"></button></div>
+   <div id="detail"></div>
+  </div>
+ </div>
+ <section id="lost" hidden><div><span data-icon="WifiOff"></span><b>Connection lost</b><p>Mic state unknown. Check OBS on the PC.</p><button class="primary" data-go="retry">Reconnect now</button><button data-go="disconnect">Edit connection</button></div></section>
+ <div id="pageFlash" role="status" hidden></div>
+ <div id="notice" role="status" hidden></div>
+ <footer>
+  <button id="mic" class="mic" aria-live="polite"></button>
+  <button id="choose" data-go="choose" class="square" aria-label="Choose microphone" data-icon="ChevronDown"></button>
+  <button id="pcAudioQuick" hidden data-go="audioQuick"><span data-icon="Volume2"></span>PC audio</button>
+  <button id="shield" data-go="privacy"></button>
+ </footer>
+</section>
+<script src="icons.js"></script><script src="protocol.js"></script><script src="client.js"></script><script src="app.js"></script><script src="panels.js"></script><script src="monitor.js"></script><script src="pc.js"></script><script src="deck.js"></script><script src="gestures.js"></script>
+</body>
+</html>

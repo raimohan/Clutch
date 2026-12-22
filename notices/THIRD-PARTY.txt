@@ -1,0 +1,25 @@
+Clutch uses the following components.
+
+OkHttp 3.14.9 and Okio 1.17.5 by Square and contributors
+https://github.com/square/okhttp
+https://github.com/square/okio
+Apache License 2.0
+
+ZXing Core 3.5.3 by ZXing authors
+https://github.com/zxing/zxing
+Apache License 2.0
+
+Hugeicons Stroke Rounded SVGs from @hugeicons/core-free-icons 4.5.0
+https://github.com/hugeicons/hugeicons
+MIT license. See Hugeicons.txt.
+
+Plus Jakarta Sans by the Plus Jakarta Sans Project Authors
+https://github.com/tokotype/PlusJakartaSans
+SIL Open Font License 1.1. See Plus-Jakarta-Sans.txt.
+
+The request and field names in web/protocol.js are based on the OBS WebSocket
+protocol specification. The OBS WebSocket project license is included for reference.
+https://github.com/obsproject/obs-websocket/blob/master/docs/generated/protocol.md
+
+Clutch is an independent client. OBS Studio, Tailscale and their services are
+separate products. The APK does not include any OBS or Tailscale binaries.
