@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Clutch Desktop</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080808;color:#f4f4f4;font:15px/1.5 "Segoe UI Variable", "Segoe UI",system-ui,sans-serif;color-scheme:dark}
+main{margin:auto;width:min(900px,95%);padding:28px 14px} header,.row{display:flex;align-items:center;gap:12px}header{padding-bottom:22px;border-bottom:1px solid #292929}strong{font-size:22px;letter-spacing:-1px}i{display:block;height:22px;width:27px;background:linear-gradient(90deg,white 0 24%,transparent 24% 38%,white 38% 62%,transparent 62% 76%,white 76%);transform:skew(-21deg);margin-left:5px}header span,#obs{color:#aaa}header span{flex:1}
+h1{font-weight:500;letter-spacing:-1.7px;font-size:35px;margin:0 0 10px}p{color:#b5b5b5;margin:5px 0 16px}b{font-weight:600;color:#fff}
+article{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,340px);gap:6%;align-items:center;padding:40px 0}section{min-width:0}
+label{display:block;font-size:13px;color:#ccc;margin:15px 0 6px}
+button,input,select{min-height:44px;border-radius:9px;border:1px solid #353535;background:#151515;color:#f4f4f4;padding:10px 14px;font:inherit}input,select{width:100%;min-width:0}button{cursor:pointer;background:#222;font-weight:500;white-space:nowrap}button:hover{filter:brightness(1.25)}.primary{background:#fff;color:#070707;border-color:white;flex:1}button:disabled{opacity:.5}aside{padding:22px;border:1px solid #303030;border-radius:20px;background:#121212;text-align:center}#qr{display:block;width:100%;border-radius:9px}#empty{padding:65px 10px}#empty svg{opacity:.78;margin-bottom:12px}#addr{display:block;margin-top:11px;color:#ccc}
+details{padding:16px 0;border-top:1px solid #292929}summary{cursor:pointer;font-weight:500;font-size:16px}details p{font-size:14px;margin:10px 0}#pair{padding:16px 0 4px}#code{display:block;font-size:32px;letter-spacing:5px;color:#88e6b1;margin:8px 0}#err,#warn{color:#ffa795}#status{font-weight:500}#state{color:#67dcac}#port{width:90px}#actions{margin:18px 0}#obs{font-size:13px}.sub{color:#969696;font-size:13px;margin:2px 0}#alert{font-size:13px;max-width:600px}#panel{display:grid;gap:4px}[hidden]{display:none!important}
+@media(max-width:710px){article{display:block;padding:24px 0}aside{max-width:330px;margin:26px auto}header span{font-size:0}.row{gap:6px}}
+</style></head>
+<body><main>
+<header><i></i><strong>Clutch</strong><span>Desktop / 2.0</span><span id="state"></span><button id="exit">Quit</button></header>
+<article><section>
+<h1 id="heading">Pair your phone</h1>
+<p id="info">Choose the adapter connected to your phone. For USB tethering, use the Ethernet adapter with your PC’s tethered IPv4 address.</p>
+<label for="adapter">PC connection</label>
+<div class="row"><select id="adapter"></select><button id="refresh">Refresh</button></div>
+<label for="port">OBS WebSocket port</label>
+<div class="row"><input id="port" type="number" min="1" max="65535" value="4455"><span id="obs"></span></div>
+<div class="row" id="actions"><button class="primary" id="start">Show pairing QR</button><button id="stop" hidden>Unpair & stop</button></div>
+<div id="status"></div><p class="sub" id="warn"></p><p id="err" role="alert"></p>
+<p class="sub">Keep Clutch Desktop running. Closing the console stops access. Pair off stream and only approve your own phone.</p>
+</section>
+<aside>
+<div id="empty"><svg width="59" height="78" viewBox="0 0 56 76" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="6" y="3" width="44" height="70" rx="9"/><path d="M21 9h14M22 66h12M15 25v-3h6m14 0h6v5M15 44v6h6m14 0h6v-6"/></svg><div>Ready to connect</div><p class="sub">Open Clutch 2.0 on Android.</p></div>
+<img id="qr" alt="Clutch pairing QR code" hidden>
+<div id="pair" hidden><b>Check both screens</b><code id="code"></code><p>Approve only if the codes match. This gives the phone control of OBS, apps, tabs and audio.</p><div class="row"><button id="deny">Decline</button><button id="allow" class="primary">Allow phone</button></div></div>
+<div id="done" hidden><h1>Paired</h1><p id="client"></p><p>Enter the OBS password on the phone to finish. Your phone can reconnect while this session stays open.</p></div>
+<span id="addr"></span>
+</aside></article>
+<div id="panel">
+<details><summary>Add a portable app</summary><p>Start menu apps, shortcuts and open windows sync automatically. Paste a local executable path to save another app on this PC. In Explorer, right-click an app and choose Copy as path.</p><div class="row"><input id="exe" placeholder="C:\Games\Launcher.exe"><button id="add">Add app</button></div><p id="added"></p><div id="extras"></div></details>
+<details><summary>YouTube chat & subscribers</summary><p>Optional. Use a key for the YouTube Data API v3 restricted to that API. It stays in memory on this PC until you clear it or quit. Viewing public chat uses your API quota. Enter a public video link in Monitor on your phone.</p><div class="row"><input id="yt" type="password" autocomplete="off" placeholder="Your YouTube Data API key"><button id="setYT">Apply</button><button id="clearYT">Clear</button></div><p id="ytStatus"></p></details>
+<details><summary>Connect browser tabs</summary><p>Optional. Load the included extension in Chrome, Edge or Brave. Click its icon and paste this session key. Only regular tab titles and IDs go to the paired controller. Keep this key private.</p><div class="row"><input type="password" id="ext" readonly><button id="copy">Copy key</button></div></details>
+<details><summary>Connection help</summary><p>In OBS, open Tools → WebSocket Server Settings and enable the server and authentication. Click Apply. Use the port shown in OBS. No stream needs to be running.</p><p>If the phone cannot connect, pick the active USB or Wi-Fi address. After reconnecting the cable use Unpair & stop, then Refresh. Allow only this program on your trusted connection. Do not disable the firewall or forward a router port.</p></details>
+</div>
+</main>
+<script>
+const el=id=>document.getElementById(id),set=(id,v)=>el(id).textContent=v,hide=(id,v)=>el(id).hidden=v;
+let key=location.hash.slice(1)||sessionStorage.getItem('key');
+if(key){sessionStorage.setItem('key',key);history.replaceState(null,'','/')}
+let count=0,busy=false,done=false;
+async function api(action='poll',fields={}){
+ if(busy&&action==='poll')return;
+ if(action!=='poll')busy=true;
+ try{
+  let r=await fetch('/panel',{method:'POST',headers:{'X-Clutch':key||'', 'Content-Type':'application/json'},body:JSON.stringify({Action:action,...fields})});
+  if(!r.ok){set('err','Open the private link printed in Clutch Desktop.');return}
+  let s=await r.json();
+  if(action==='exit'){done=true;document.querySelector('main').textContent='Clutch Desktop has stopped.';return}
+  if(action!=='poll')set('err',s.error||'');
+  if(s.adapters){let v=el('adapter').value;el('adapter').replaceChildren(...s.adapters.map(a=>new Option(a.Kind+' · '+a.Name+' · '+a.IP,a.IP)));if(s.adapters.some(a=>a.IP===v))el('adapter').value=v}
+  const active=!!s.address;
+  el('adapter').disabled=el('port').disabled=active;
+  hide('start',active);hide('stop',!active);
+  hide('qr',!active||s.paired||!!s.code);hide('empty',active);hide('done',!s.paired);
+  if(el('qr').getAttribute('src')!==s.qr&&s.qr)el('qr').src=s.qr;
+  if(!active)el('qr').removeAttribute('src');
+  set('addr',s.address);set('client',s.client);set('code',s.code);hide('pair',!s.code);
+  set('state',s.connected?'Connected':s.paired?'Waiting for phone':active?'Pairing':'');
+  set('heading',s.paired?'Your desktop':active?'Scan in Clutch':'Pair your phone');
+  set('info',s.paired?'Use Apps on the phone to add shortcuts to your deck. Switch to Monitor to check the OBS output.':active?'In Clutch on your phone, select USB or Wi-Fi, then Scan QR. Compare the codes before allowing access.':'Choose the adapter connected to your phone. For USB tethering, use the Ethernet adapter with your PC’s tethered IPv4 address.');
+  if('obsOK' in s)set('obs',s.obsOK?'Local port is open':'Check the OBS server or use Apps only');
+  set('status',s.scanning?'Reading Windows apps…':active?s.count+' installed shortcuts':'');set('warn',s.warning);
+  if(action==='add'||action==='remove'){
+   set('added',s.error||(action==='add'?'Saved on this PC.':'Removed from your additions.'));
+   if(!s.error)el('exe').value='';
+  }
+  if(el('extras').dataset.list!==JSON.stringify(s.custom)){
+   el('extras').dataset.list=JSON.stringify(s.custom);
+   el('extras').replaceChildren(...Object.entries(s.custom).map(([id,name])=>{
+    const row=document.createElement('div'),remove=document.createElement('button'),title=document.createElement('span');
+    row.className="row";row.style.marginBottom="5px";title.textContent=name;title.style.flex=1;
+    remove.textContent='Remove shortcut';remove.onclick=()=>api('remove',{Key:id});row.append(title,remove);return row
+   }));
+  }
+  el('ext').value=s.extension;set('ytStatus',s.youtube?'API key active for this session':'No key set');
+ }catch(e){set('err','Clutch Desktop is offline. Reopen the Windows app.');set('state','Offline')}
+ finally{if(action!=='poll')busy=false}
+}
+el('start').onclick=()=>api('bind',{Addr:el('adapter').value,Port:+el('port').value});
+for(let a of ['allow','deny'])el(a).onclick=()=>api(a,{Code:el('code').textContent});
+for(let a of ['refresh','stop','exit'])el(a).onclick=()=>api(a);
+el('add').onclick=()=>api('add',{Path:el('exe').value});
+el('setYT').onclick=()=>{api('youtube',{Key:el('yt').value});el('yt').value=''};
+el('clearYT').onclick=()=>api('youtube',{Key:''});
+el('copy').onclick=async()=>{await navigator.clipboard.writeText(el('ext').value);set('copy','Copied');setTimeout(()=>set('copy','Copy key'),1500)};
+api('init');setInterval(()=>{if(!done)api()},1200)
+</script></body></html>
