@@ -1,0 +1,37 @@
+# Generated packages
+/build/
+/dist/
+/desktop/desktop
+/desktop/lab
+*.apk
+*.idsig
+*.exe
+*.zip
+*.aab
+*.class
+*.test
+# Credentials, local device and test data
+.env
+.env.*
+*.jks
+*.p12
+*.pfx
+*.pem
+*.key
+*.keystore
+*.pass
+*.log
+*.local
+local.properties
+keystore.properties
+Apps.json
+# Workstations
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+node_modules/
+__pycache__/
+.venv/
+*.py[cod]
+.ruff_cache/

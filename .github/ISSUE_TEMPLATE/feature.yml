@@ -1,0 +1,18 @@
+name: Suggest a feature
+description: Describe a control or workflow that would help during a stream.
+title: "[Idea] "
+body:
+  - type: textarea
+    id: situation
+    attributes:
+      label: What were you trying to do?
+      placeholder: During a replay, I want to…
+    validations:
+      required: true
+  - type: textarea
+    id: interaction
+    attributes:
+      label: How should it work?
+      description: Which screen, key or gesture should change?
+    validations:
+      required: true

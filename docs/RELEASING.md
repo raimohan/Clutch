@@ -2,7 +2,15 @@
 
 [About settings](../.github/project.json) · [Release notes](releases/v2.1.0.md) · [Workflow](../.github/workflows/clutch.yml) · [Social preview](brand/social-preview.png)
 
-## First publication
+## Current release
+
+[Clutch 2.1.0](https://github.com/raimohan/Clutch/releases/tag/v2.1.0) uses a locally signed APK. Keep the original key for every update. The public release signing certificate has SHA-256 fingerprint `527ca0304fe27a98bd94ca084e3436a14ca51b425909790e5b0b6332ad793632`.
+
+For manual releases, follow the [local build instructions](BUILD.md), test the packages, then attach the four files in `dist/release` to a new GitHub release. Never attach the private keystore.
+
+For automatic signing, configure the two matching secrets below and set the repository Actions variable `CLUTCH_AUTO_RELEASE` to `true` before pushing a new version tag. With the variable unset, the workflow only runs checks and builds an isolated preview. Never generate a new key for an update.
+
+## First publication from the original kit
 
 The publisher targets [raimohan/clutch](https://github.com/raimohan/clutch). Use Python 3.10+, Git, the GitHub CLI (`gh`) and a JDK with `keytool` on your PATH. No Android SDK is needed on the publishing computer when using GitHub Actions.
 
@@ -18,7 +26,7 @@ python tools/publish.py --apply --create --setup-signing --release
 
 `--create` allows creation of a **public** repository if the target does not exist. Omit it to require an existing repository. The publisher leaves an existing repository’s visibility unchanged. It pushes to the default branch without force. If the only previous commit is a starter README, it keeps that commit in history and replaces the page. Independent changes require a merge before publishing.
 
-The publisher sets the About description, adds topics and pushes the tag. **Check the [Actions run](https://github.com/raimohan/clutch/actions) before sharing downloads.** The tag starts the release workflow. A successful push alone does not confirm publication.
+The publisher sets the About description, adds topics and pushes the tag. **Check the [Actions run](https://github.com/raimohan/clutch/actions) before sharing downloads.** With automatic signing enabled, the tag starts the release workflow. A successful push alone does not confirm publication.
 
 ## Signing and updates
 
@@ -50,7 +58,7 @@ For the social card, upload [social-preview.png](brand/social-preview.png) under
 1. Change the manifest version name and increase its version code. Update [.github/project.json](../.github/project.json), the README download links, current guides and the release notes under `docs/releases/`. Update the Desktop and Tabs numbers only when those components change.
 2. Run the [build checks](BUILD.md). Test the phone, camera, tethering, Windows mixer and optional tabs on devices. Use a local test recording.
 3. Commit on the default branch. Run the publisher with the release flag or push an annotated tag that exactly matches the version, such as `v2.1.0`.
-4. The tag workflow runs the checks, signs the APK, builds the Windows and extension ZIPs, generates checksums and calls `gh release create`. A failed run can be retried in Actions after addressing the cause. Never move an existing published tag.
+4. With automatic signing enabled, the tag workflow runs the checks, signs the APK, builds the Windows and extension ZIPs, generates checksums and calls `gh release create`. A failed run can be retried in Actions after addressing the cause. Never move an existing published tag.
 5. On the [Releases page](https://github.com/raimohan/clutch/releases), verify all four assets. In a folder containing the downloads, run `sha256sum -c SHA256SUMS.txt`. For Windows, compare `Get-FileHash .\Clutch-Android-2.1.0.apk -Algorithm SHA256` against the checksum file.
 
 For the initial release, the publisher uses [these notes](releases/v2.1.0.md). Clutch has no in-app auto-updater.

@@ -1,0 +1,12 @@
+{
+  "repository": "raimohan/clutch",
+  "description": "Turn your Android phone into an OBS Studio control deck. Switch scenes, mute your mic, mix audio and launch Windows apps over USB tethering or Wi-Fi.",
+  "topics": [
+    "android", "obs-studio", "obs-websocket", "stream-deck", "streaming",
+    "remote-control", "audio-mixer", "windows", "chrome-extension", "go", "java"
+  ],
+  "version": "2.1.0",
+  "desktopVersion": "2.0.0",
+  "tabsVersion": "2.0.0",
+  "releaseTitle": "Clutch 2.1 · Full-screen decks and a movable mic"
+}

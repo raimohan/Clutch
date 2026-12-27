@@ -1,0 +1,39 @@
+name: Report a problem
+description: Describe an unexpected result in the controller, Windows companion or extension.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: Keep QR codes, passwords, control panel links, screen recordings with private data and API keys out of public issues. See SECURITY.md for private reporting.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Android controller
+        - OBS connection
+        - Clutch Desktop
+        - Clutch Tabs
+        - Packaging or documentation
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      placeholder: Clutch 2.1, Android 15, Windows 11, OBS 31
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How did you reproduce it?
+      description: Include your connection mode and the key or menu you used.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What did you expect and what happened instead?
+    validations:
+      required: true

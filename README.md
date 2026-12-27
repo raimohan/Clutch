@@ -3,6 +3,11 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/raimohan/Clutch/actions/workflows/clutch.yml"><img alt="Clutch checks" src="https://github.com/raimohan/Clutch/actions/workflows/clutch.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/raimohan/Clutch/releases"><img alt="Release downloads" src="https://img.shields.io/github/downloads/raimohan/Clutch/total?label=downloads&amp;color=3478cc"></a>
+</p>
+
+<p align="center">
   <strong>Control OBS Studio and your Windows PC from an Android phone.</strong><br>
   Mute your mic, cut to another scene or save a replay while your game stays in focus.
 </p>
@@ -90,7 +95,7 @@ The PC pairing code and the OBS password serve different connections. Check the 
 | Windows companion and local pairing panel | [Go](desktop/) |
 | Optional browser extension | [Manifest V3](extension/) |
 
-[Build and test](docs/BUILD.md) · [Release a version](docs/RELEASING.md) · [Contribute](CONTRIBUTING.md) · [Report a bug](https://github.com/raimohan/clutch/issues/new/choose) · [Notices](NOTICE.md)
+[Changelog](CHANGELOG.md) · [Build and test](docs/BUILD.md) · [Release a version](docs/RELEASING.md) · [Contribute](CONTRIBUTING.md) · [Report a bug](https://github.com/raimohan/clutch/issues/new/choose) · [Notices](NOTICE.md)
 
 ---
 
