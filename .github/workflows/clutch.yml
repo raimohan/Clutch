@@ -28,7 +28,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - uses: android-actions/setup-android@v3
+      - name: Use the Android SDK on the hosted runner
+        run: echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
       - name: Prepare Android and Chromium
         run: |
           sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
@@ -83,7 +84,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
+      - name: Use the Android SDK on the hosted runner
+        run: echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
       - name: Check the version before signing
         run: |
           python3 tools/check.py
